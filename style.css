@@ -1,0 +1,372 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#start-screen,
+#end-screen {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+#countdown {
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+#count-text {
+    font-size: 15rem;
+    color: white;
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 20px #ff0055;
+    }
+
+    to {
+        transform: scale(1.2);
+        text-shadow: 0 0 50px #ffcc00;
+    }
+}
+
+h1 {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-align: center;
+    background: linear-gradient(90deg, #ffcc00, #ff0055);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ff9900, #ff0055);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+    transition: 0.2s;
+    text-transform: uppercase;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#hud {
+    pointer-events: none;
+    background: transparent;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+#speedometer {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    font-size: 3rem;
+    font-style: italic;
+    color: #ffcc00;
+    font-weight: 900;
+}
+
+#lap-counter {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#timer {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#lives-counter {
+    position: absolute;
+    top: 80px;
+    left: 30px;
+    font-size: 2rem;
+}
+
+#level-display {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff0055;
+    text-shadow: 0 0 10px white;
+}
+
+#rank-display {
+    position: absolute;
+    top: 130px;
+    left: 30px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#nitro-display {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 5px;
+    color: #ff9900;
+}
+
+
+#star-grade {
+    font-size: 4rem;
+    margin: 10px;
+}
+
+#leaderboard {
+    max-height: 40vh;
+    overflow-y: auto;
+    margin: 16px 0;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 8px;
+    text-align: left;
+    min-width: min(90vw, 320px);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+#leaderboard .lb-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffcc00;
+}
+
+#leaderboard .lb-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 0;
+}
+
+#mobile-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    /* Let touches pass through the blank space */
+    display: none;
+    /* enabled via JS */
+}
+
+#left-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#right-controls {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#bottom-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mob-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    user-select: none;
+    pointer-events: auto;
+    /* Grab touches */
+    cursor: pointer;
+}
+
+.mob-btn:active {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#btn-brake {
+    width: 80px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    background: rgba(255, 0, 0, 0.3);
+}
+
+#btn-accel {
+    width: 80px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    background: rgba(0, 255, 0, 0.3);
+}
+
+#btn-nitro {
+    width: 80px;
+    height: 80px;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff9900, #ff0055);
+    color: white;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p {
+        font-size: 1rem;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+    }
+
+    #count-text {
+        font-size: 8rem;
+    }
+
+    #speedometer {
+        font-size: 2rem;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    #lap-counter {
+        font-size: 1.2rem;
+        top: 10px;
+        left: 10px;
+    }
+
+    #timer {
+        font-size: 1.2rem;
+        top: 10px;
+        right: 10px;
+    }
+
+    #level-display {
+        font-size: 1.5rem;
+        top: 10px;
+    }
+
+    #lives-counter {
+        font-size: 1.5rem;
+        top: 50px;
+        left: 10px;
+    }
+
+    #rank-display {
+        font-size: 1.2rem;
+        top: 90px;
+        left: 10px;
+        padding: 5px;
+    }
+
+    #nitro-display {
+        font-size: 1.2rem;
+        bottom: 20px;
+        padding: 5px;
+    }
+
+    #star-grade {
+        font-size: 3rem;
+    }
+
+    .mob-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    #btn-brake {
+        width: 60px;
+        font-size: 1rem;
+    }
+
+    #btn-accel {
+        width: 60px;
+        font-size: 1rem;
+    }
+
+    #btn-nitro {
+        width: 70px;
+        height: 70px;
+        font-size: 1rem;
+    }
+}

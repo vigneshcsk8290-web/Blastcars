@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Blast Car Racing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="start-screen" class="screen">
+        <h1>BLAST CAR RACING</h1>
+        <p>Use W/A/S/D or Arrows. Shift for NITRO!</p>
+        <p style="color:#ffcc00; font-weight:bold;">A car race with AI cars.. Win if you CAN</p>
+        <button id="start-btn">START LEVEL 1</button>
+    </div>
+
+    <!-- 3-2-1 Countdown Overlay -->
+    <div id="countdown" class="screen hidden">
+        <h1 id="count-text">3</h1>
+    </div>
+
+    <div id="hud" class="screen hidden">
+        <div id="speedometer">0 km/h</div>
+        <div id="lap-counter">Lap: 1 / 2</div>
+        <div id="timer">00:00:000</div>
+        <div id="lives-counter" title="Lives">❤️❤️❤️</div>
+        <div id="level-display">Level 1</div>
+        <div id="rank-display">Rank: 1 / 16</div>
+        <div id="nitro-display">Nitro: 5s</div>
+
+        <!-- Mobile Controls Overlay -->
+        <div id="mobile-controls">
+            <div id="left-controls">
+                <div id="btn-left" class="mob-btn">◀</div>
+                <div id="btn-right" class="mob-btn">▶</div>
+            </div>
+            <div id="right-controls">
+                <div id="btn-accel" class="mob-btn accel">▲</div>
+                <div id="btn-brake" class="mob-btn brake">▼</div>
+            </div>
+            <div id="bottom-controls">
+                <div id="btn-nitro" class="mob-btn nitro">NITRO</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="end-screen" class="screen hidden">
+        <h1 id="winner-title">LEVEL COMPLETE!</h1>
+        <h2 id="star-grade">⭐⭐⭐</h2>
+        <div id="leaderboard"></div>
+        <div style="display:flex; gap: 20px;">
+            <button id="restart-btn">RETRY LEVEL</button>
+            <button id="next-level-btn">NEXT LEVEL</button>
+        </div>
+    </div>
+
+    <!-- Load Three.js from a CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
